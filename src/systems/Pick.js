@@ -10,6 +10,8 @@ export function hitLevel(scene, img, x, y, minAlpha = CONFIG.input.pickAlpha, ne
   const local = (px, py) => ({ lx: Math.floor((px - img.x) * flip + img.displayWidth * img.originX), ly: Math.floor(py - (img.y - img.displayHeight * img.originY)) });
   const inside = (p) => p.lx >= 0 && p.ly >= 0 && p.lx < img.width && p.ly < img.height;
   const solid = (px, py) => {
+    const meshHit = scene.world3D?.hit(img, px, py);
+    if (meshHit != null) return meshHit;
     const p = local(px, py);
     if (!inside(p)) return false;
     const a = scene.textures.getPixelAlpha(p.lx, p.ly, img.texture.key, img.frame.name);

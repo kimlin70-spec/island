@@ -55,6 +55,8 @@ export class WeatherSystem {
 
   // ── 눈 덮인 바닥 (14.3): 보통 바닥 조각과 같은 자리, 같은 setCrop, depth 1 ──
   loadSnowGround() {
+    // 3D에서는 지형 셰이더로 눈을 쌓는다. 2D 전용 바닥 그림 15장은 전환할 때만 불러온다.
+    if (this.scene.world3D) return;
     if (this.snowGround) return;
     this.snowGround = [];
     const scene = this.scene, G = scene.map.ground, missing = G.snowChunks.filter((c) => !scene.textures.exists(c.key));

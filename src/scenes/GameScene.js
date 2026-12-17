@@ -1,4 +1,5 @@
 import { CONFIG } from '../config.js';
+import { installWorld3D } from '../graphics/World3D.js';
 import { tileToWorld, worldToTile } from '../iso.js';
 import { MapSystem } from '../systems/MapSystem.js';
 import { Player } from '../systems/Player.js';
@@ -108,6 +109,7 @@ export class GameScene extends Phaser.Scene {
     this.events.on('preupdate', (time, delta) => this.beforeUpdate(delta));
     this.events.on('postupdate', () => { this.updating = false; });
 
+    this.world3D = installWorld3D(this);
     this.scene.launch('ui');
   }
 
